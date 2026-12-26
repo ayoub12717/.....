@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى شريكة حياتي سيرين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f2;
+      --surface: #fffdfb;
+      --rose: #d9a7a0;
+      --rose-deep: #b57b73;
+      --gold: #c6a15b;
+      --ink: #352b29;
+      --muted: #786965;
+      --border: rgba(198, 161, 91, 0.25);
+      --shadow: 0 14px 36px rgba(53, 43, 41, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: radial-gradient(circle at top, #fffaf6 0%, var(--bg) 60%, #f4ebe4 100%);
+      color: var(--ink);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* شاشة الدخول الترحيبية */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at center, #fffaf6 0%, #f5e8df 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      max-width: 520px;
+      padding: 42px 30px;
+      background: rgba(255, 253, 251, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-card h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .welcome-card p {
+      color: var(--muted);
+      margin-bottom: 26px;
+      font-size: 1.05rem;
+    }
+
+    /* بتلات متساقطة */
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      width: 14px;
+      height: 10px;
+      background: linear-gradient(135deg, #f3d2cd, #e4b2aa);
+      border-radius: 100% 0 100% 0;
+      opacity: 0.65;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(110vh) translateX(70px) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 90px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 20px;
+      background: linear-gradient(180deg, rgba(255,253,251,0.92), rgba(248,238,232,0.88));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      background: rgba(198, 161, 91, 0.08);
+    }
+
+    h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      color: var(--ink);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 30px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1.02rem;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose-deep), var(--gold));
+      box-shadow: 0 10px 24px rgba(181, 123, 115, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(181, 123, 115, 0.38); }
+
+    section {
+      margin-top: 56px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-family: 'Amiri', serif;
+      font-size: 2.15rem;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Counter */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .time-box {
+      text-align: center;
+      padding: 22px 12px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fffdfb, #f7ede7);
+      border: 1px solid var(--border);
+    }
+
+    .time-box .num {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      display: block;
+    }
+
+    .time-box .label {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-right: 26px;
+      border-right: 2px solid var(--gold);
+    }
+
+    .milestone {
+      position: relative;
+      margin-bottom: 22px;
+      padding: 20px 22px;
+      background: #fcf8f5;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .milestone::before {
+      content: "";
+      position: absolute;
+      right: -33px;
+      top: 26px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px #f7ede7;
+    }
+
+    .milestone h3 {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .milestone p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Letter */
+    .envelope-wrap { text-align: center; }
+
+    .envelope-btn {
+      background: linear-gradient(135deg, #f5e2dc, #ebd2c8);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      padding: 16px 30px;
+      border-radius: 16px;
+      font-size: 1.08rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .envelope-btn:hover { transform: scale(1.02); }
+
+    .letter-paper {
+      display: none;
+      margin-top: 24px;
+      padding: 30px 26px;
+      border-radius: 18px;
+      background: #fffcf8;
+      border: 1px dashed var(--gold);
+      text-align: right;
+      font-family: 'Amiri', serif;
+      font-size: 1.28rem;
+      line-height: 2.1;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .letter-paper p { margin-bottom: 16px; }
+    .letter-paper p:last-child { margin-bottom: 0; }
+    .letter-paper.open { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bucket list */
+    .dreams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .dream-card {
+      padding: 18px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #fcf8f5;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.02rem;
+    }
+
+    .dream-card.done {
+      background: #eef6f0;
+      border-color: #79a888;
+      text-decoration: line-through;
+      color: #466650;
+    }
+
+    .badge {
+      font-size: 0.82rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(198, 161, 91, 0.16);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Time Capsule */
+    .capsule-box {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fcf8f5, #f5eae2);
+      border: 1px solid var(--border);
+    }
+
+    .capsule-lock {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .capsule-message {
+      display: none;
+      margin-top: 18px;
+      padding: 24px;
+      border-radius: 16px;
+      background: #fffcf8;
+      border: 1px dashed var(--gold);
+      font-family: 'Amiri', serif;
+      font-size: 1.28rem;
+      line-height: 2;
+      text-align: right;
+    }
+
+    .capsule-message.unlocked { display: block; }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 24px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #f2e5df;
+    }
+
+    .polaroid span {
+      display: block;
+      margin-top: 10px;
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    /* Floating music control */
+    .music-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 20;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(255, 253, 251, 0.95);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 640px) {
+      .counter-grid { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 28px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة الدخول الترحيبية -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-card">
+      <h2>إلى شريكة حياتي سيرين</h2>
+      <p>أحضرت لكِ مساحة صغيرة فيها بدايتنا، أحلامنا، وكلمات من القلب.</p>
+      <button class="btn" id="enterBtn" type="button">ادخلي إلى عالمنا</button>
+    </div>
+  </div>
+
+  <!-- بتلات متساقطة -->
+  <div class="petals" id="petals"></div>
+
+  <!-- مشغل الأغنية (ضع ملف music.mp3 في نفس المجلد) -->
+  <button class="music-fab" id="musicBtn" type="button">♪ تشغيل الأغنية</button>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="container">
+    <!-- الواجهة الرئيسية -->
+    <header class="hero">
+      <span class="tag">منذ 7 جوان 2024 • وإلى الأبد</span>
+      <h1>إلى شريكة حياتي سيرين</h1>
+      <p>
+        ليس مجرد صفحة، بل مساحة صغيرة جمعت فيها بدايتنا، تفاصيلنا، ووعودي بأن أكون سندك ومستقبلك الذي تطمئن إليه.
+      </p>
+      <a class="btn" href="#counter">ابدأي رحلتنا</a>
+    </header>
+
+    <!-- عداد قصتنا -->
+    <section id="counter">
+      <div class="section-head">
+        <h2>عداد قصتنا</h2>
+        <p>منذ أول يوم تعارفنا فيه في 7 جوان 2024</p>
+      </div>
+      <div class="counter-grid">
+        <div class="time-box"><span class="num" id="days">0</span><span class="label">أيام</span></div>
+        <div class="time-box"><span class="num" id="hours">0</span><span class="label">ساعات</span></div>
+        <div class="time-box"><span class="num" id="minutes">0</span><span class="label">دقائق</span></div>
+        <div class="time-box"><span class="num" id="seconds">0</span><span class="label">ثواني</span></div>
+      </div>
+    </section>
+
+    <!-- الخط الزمني -->
+    <section id="timeline">
+      <div class="section-head">
+        <h2>الخط الزمني — قصة عمرنا</h2>
+        <p>محطات صنعتنا، وأخرى ننتظرها بشغف</p>
+      </div>
+      <div class="timeline">
+        <div class="milestone">
+          <h3>7 جوان 2024 — البداية التي غيّرت كل شيء</h3>
+          <p>اليوم الذي جمعتنا فيه الدنيا، ومنذ تلك اللحظة صارت أيامي أخف وأجمل.</p>
+        </div>
+        <div class="milestone">
+          <h3>أول حديث طويل — حين أدركت أنكِ مختلفة</h3>
+          <p>بين الكلمات والضحكات العفوية، عرفت أنني لم ألتقِ بشخص عابر، بل بطمأنينة كنت أبحث عنها.</p>
+        </div>
+        <div class="milestone">
+          <h3>تفاصيلنا الصغيرة — الذكريات التي لا تُنسى</h3>
+          <p>مواقف بسيطة واهتمام صادق خلّى اسمك يثبت في كل زاوية من يومي.</p>
+        </div>
+        <div class="milestone">
+          <h3>اليوم — اختيار يتجدد كل يوم</h3>
+          <p>أبني لكِ هذه المساحة لأقول إنكِ شريكة حياتي قبل كل شيء، وسبب من أسباب راحتي.</p>
+        </div>
+        <div class="milestone">
+          <h3>المستقبل القريب — الخطوة الرسمية</h3>
+          <p>اللحظة التي نجمع فيها فرحتنا وفرحة العائلتين، ونبدأ فصلاً جديداً بالحلال.</p>
+        </div>
+        <div class="milestone">
+          <h3>بيتنا وأحلامنا — سقف يجمعنا</h3>
+          <p>حياة هادئة، أطفال شابين، سفر، وراحة نعيشها معاً خطوة بخطوة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- الظرف التفاعلي -->
+    <section id="letter">
+      <div class="section-head">
+        <h2>رسالة من القلب</h2>
+        <p>اضغطي على الظرف لتفتحي كلماتي لكِ</p>
+      </div>
+      <div class="envelope-wrap">
+        <button class="envelope-btn" id="openLetterBtn" type="button">✉ افتحي الرسالة</button>
+        <div class="letter-paper" id="letterPaper">
+          <p>حبيت اليوم نقولك حاجة يمكن ما قلتهاش ليك بالقدر الكافي وهي شكرا</p>
+          <p>شكرا على أول مرة جمعتني بيك فيها الدنيا وعلى كل لحظة من نهار عرفتك حتى لليوم شكرا لأنك دخلتي لحياتي وكنتي من أجمل الحاجات اللي صراتلي شكرا على حنانك وعلى اهتمامك وعلى طيبتك وعلى كل مرة رسمتي فيها البسمة على وجهي من غير ما تحسي</p>
+          <p>شكرا لأنك خليتيني نعرف معنى أن يكون عند الإنسان شخص يخاف عليه ويهتم لتفاصيله ويفرح لفرحته ويتمنى يشوفه ديما بخير شكرا على صبرك وعلى تفهمك وعلى كل مرة بقيتي فيها جنبي حتى في الأوقات اللي ما كنتش فيها بأفضل حالاتي</p>
+          <p>يمكن ما نقدرش نوصفلك بالكلمات قداه نقدر وجودك في حياتي وقداه أنا ممتن للقدر اللي عرفني بيك بصح نحبك تعرفي بلي عمري ما اعتبرت وجودك حاجة عادية ولا حبيت نكون مجرد شخص عابر في حياتك</p>
+          <p>من أول مرة عرفتك وأنا نتمنى تكوني من نصيبي ومن الناس اللي نكمل معاهم عمري ونعيش معاهم أجمل تفاصيل الحياة</p>
+          <p>وإذا كان عندي أمنية نطلبها من ربي فهي يحفظك ليا ويكتبنا لبعض بالحلال ويخليني ديما سبب في فرحتك وراحتك كيما كنتي سبب في أجمل مشاعري</p>
+          <p>شكرا لأنك سيرين وشكرا لأنك كنتي وما زلتي أجمل صدفة وأغلى إنسانة دخلت لحياتي 🩷</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم أحلامنا -->
+    <section id="dreams">
+      <div class="section-head">
+        <h2>أحلامنا (Bucket List)</h2>
+        <p>اضغطي على أي حلم لتعليمه كـ "تم" (يُحفظ تلقائياً)</p>
+      </div>
+      <div class="dreams-grid" id="dreamsGrid"></div>
+    </section>
+
+    <!-- الكبسولة الزمنية -->
+    <section id="capsule">
+      <div class="section-head">
+        <h2>الكبسولة الزمنية</h2>
+        <p>مقفولة ومخصصة لبداية سنة 2027 — تُفتح يوم 1 جانفي 2027</p>
+      </div>
+      <div class="capsule-box">
+        <div class="capsule-lock" id="capsuleIcon">🔒</div>
+        <div id="capsuleStatus"></div>
+        <div class="counter-grid" id="capsuleTimer" style="margin-top: 18px;">
+          <div class="time-box"><span class="num" id="cDays">0</span><span class="label">أيام</span></div>
+          <div class="time-box"><span class="num" id="cHours">0</span><span class="label">ساعات</span></div>
+          <div class="time-box"><span class="num" id="cMinutes">0</span><span class="label">دقائق</span></div>
+          <div class="time-box"><span class="num" id="cSeconds">0</span><span class="label">ثواني</span></div>
+        </div>
+        <!-- عدّل نص رسالة الكبسولة الزمنية هنا -->
+        <div class="capsule-message" id="capsuleMessage">
+          <p>اكتب هنا رسالة الكبسولة الزمنية التي ستفتح يوم 1 جانفي 2027.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- معرض الصور -->
+    <section id="gallery">
+      <div class="section-head">
+        <h2>معرض صورنا</h2>
+        <p>استبدل الروابط أدناه بصوركما الحقيقية</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="polaroid">
+          <img src="https://placehold.co/600x400/f3e4de/6b534d?text=Photo+1" alt="ذكرى 1" />
+          <span>أول ذكرى تبقى</span>
+        </figure>
+        <figure class="polaroid">
+          <img src="https://placehold.co/600x400/efe3d5/6b534d?text=Photo+2" alt="ذكرى 2" />
+          <span>لحظة لا تُنسى</span>
+        </figure>
+        <figure class="polaroid">
+          <img src="https://placehold.co/600x400/e8dcd7/6b534d?text=Photo+3" alt="ذكرى 3" />
+          <span>إلى مستقبلنا</span>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <script>
+    // 1. شاشة الدخول + تشغيل الأغنية مباشرة
+    const welcomeOverlay = document.getElementById("welcomeOverlay");
+    const enterBtn = document.getElementById("enterBtn");
+    const audioEl = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let isPlaying = false;
+
+    async function toggleMusic(forcePlay = false) {
+      try {
+        if (forcePlay || !isPlaying) {
+          await audioEl.play();
+          isPlaying = true;
+          musicBtn.textContent = "❚❚ إيقاف الأغنية";
+        } else {
+          audioEl.pause();
+          isPlaying = false;
+          musicBtn.textContent = "♪ تشغيل الأغنية";
+        }
+      } catch (e) {
+        // في حال لم يُضف ملف music.mp3 بعد
+        musicBtn.textContent = "♪ أضف ملف music.mp3";
+      }
+    }
+
+    enterBtn.addEventListener("click", () => {
+      welcomeOverlay.classList.add("hidden");
+      toggleMusic(true);
+    });
+
+    musicBtn.addEventListener("click", () => toggleMusic(false));
+
+    // 2. عداد 7 جوان 2024
+    const startDate = new Date("2024-06-07T00:00:00").getTime();
+    function updateCounter() {
+      const diff = Math.max(0, Date.now() - startDate);
+      document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // 3. الكبسولة الزمنية (1 جانفي 2027)
+    const unlockDate = new Date("2027-01-01T00:00:00").getTime();
+    function updateCapsule() {
+      const diff = unlockDate - Date.now();
+      const icon = document.getElementById("capsuleIcon");
+      const status = document.getElementById("capsuleStatus");
+      const timer = document.getElementById("capsuleTimer");
+      const msg = document.getElementById("capsuleMessage");
+
+      if (diff <= 0) {
+        icon.textContent = "💌";
+        status.textContent = "حان الموعد — الكبسولة مفتوحة الآن!";
+        timer.style.display = "none";
+        msg.classList.add("unlocked");
+        return;
+      }
+
+      status.textContent = "الوقت المتبقي لفتح الكبسولة:";
+      document.getElementById("cDays").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("cHours").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      document.getElementById("cMinutes").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      document.getElementById("cSeconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCapsule();
+    setInterval(updateCapsule, 1000);
+
+    // 4. تساقط البتلات
+    const petalsWrap = document.getElementById("petals");
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.style.left = Math.random() * 100 + "%";
+      p.style.animationDuration = (8 + Math.random() * 8) + "s";
+      p.style.animationDelay = (Math.random() * 8) + "s";
+      petalsWrap.appendChild(p);
+    }
+
+    // 5. فتح الظرف التفاعلي
+    const openLetterBtn = document.getElementById("openLetterBtn");
+    const letterPaper = document.getElementById("letterPaper");
+    openLetterBtn.addEventListener("click", () => {
+      letterPaper.classList.toggle("open");
+      openLetterBtn.textContent = letterPaper.classList.contains("open") ? "✉ إغلاق الرسالة" : "✉ افتحي الرسالة";
+    });
+
+    // 6. قائمة الأحلام
+    const dreams = [
+      "نكونوا أسرة كيف كيف",
+      "يكون عندنا أطفال شابين",
+      "نسافروا لبزاف أماكن حول العالم",
+      "نحققوا أمنيات تاع الأميرة تاعي"
+    ];
+    const STORAGE_KEY = "sirine_life_dreams_v2";
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const dreamsGrid = document.getElementById("dreamsGrid");
+
+    dreams.forEach((text, idx) => {
+      const card = document.createElement("div");
+      card.className = "dream-card" + (saved.includes(idx) ? " done" : "");
+      card.innerHTML = `<span>${text}</span><span class="badge">${saved.includes(idx) ? "تم ✓" : "قريباً"}</span>`;
+      card.addEventListener("click", () => {
+        const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        const exists = current.includes(idx);
+        const updated = exists ? current.filter(x => x !== idx) : [...current, idx];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+        card.classList.toggle("done");
+        card.querySelector(".badge").textContent = exists ? "قريباً" : "تم ✓";
+      });
+      dreamsGrid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
