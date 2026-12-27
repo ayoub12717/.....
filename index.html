@@ -37,13 +37,11 @@
       min-height: 100vh;
     }
 
-    /* شاشة الدخول الفخمة */
     .welcome-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(138, 29, 50, 0.55), rgba(20, 7, 10, 0.97) 72%);
+      background: radial-gradient(circle at 50% 35%, rgba(138, 29, 50, 0.55), rgba(20, 7, 10, 0.97) 72%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -52,11 +50,7 @@
       transition: opacity 0.65s ease, visibility 0.65s ease;
     }
 
-    .welcome-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+    .welcome-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .welcome-card {
       position: relative;
@@ -78,50 +72,13 @@
       pointer-events: none;
     }
 
-    .ornament {
-      font-family: 'Amiri', serif;
-      color: var(--gold);
-      letter-spacing: 6px;
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-    }
+    .ornament { font-family: 'Amiri', serif; color: var(--gold); letter-spacing: 6px; font-size: 1.15rem; margin-bottom: 10px; }
+    .welcome-card h2 { font-family: 'Aref Ruqaa', serif; font-size: clamp(2rem, 6vw, 2.9rem); color: var(--gold-bright); text-shadow: 0 4px 24px rgba(226, 190, 120, 0.28); margin-bottom: 8px; }
+    .welcome-subdate { color: var(--gold); font-size: 0.95rem; margin-bottom: 18px; }
+    .welcome-card p { color: var(--muted); margin: 0 auto 28px; max-width: 390px; font-size: 1.05rem; }
+    .welcome-hint { margin-top: 14px; font-size: 0.88rem; color: rgba(246, 223, 173, 0.72); }
 
-    .welcome-card h2 {
-      font-family: 'Aref Ruqaa', serif;
-      font-size: clamp(2rem, 6vw, 2.9rem);
-      color: var(--gold-bright);
-      text-shadow: 0 4px 24px rgba(226, 190, 120, 0.28);
-      margin-bottom: 8px;
-    }
-
-    .welcome-subdate {
-      color: var(--gold);
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-    }
-
-    .welcome-card p {
-      color: var(--muted);
-      margin: 0 auto 28px;
-      max-width: 390px;
-      font-size: 1.05rem;
-    }
-
-    .welcome-hint {
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: rgba(246, 223, 173, 0.72);
-    }
-
-    /* غبار ذهبي وبتلات */
-    .petals {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
+    .petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .petal {
       position: absolute;
       top: -10%;
@@ -140,15 +97,8 @@
       100% { transform: translateY(110vh) translateX(65px) rotate(360deg); opacity: 0; }
     }
 
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 26px 18px 100px;
-    }
+    .container { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 26px 18px 100px; }
 
-    /* Hero */
     .hero {
       position: relative;
       min-height: 78vh;
@@ -159,47 +109,15 @@
       text-align: center;
       padding: 56px 24px;
       border-radius: 30px;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(154, 34, 58, 0.36), transparent 65%),
-        linear-gradient(170deg, rgba(53, 15, 24, 0.94), rgba(24, 7, 11, 0.96));
+      background: radial-gradient(circle at 50% 25%, rgba(154, 34, 58, 0.36), transparent 65%), linear-gradient(170deg, rgba(53, 15, 24, 0.94), rgba(24, 7, 11, 0.96));
       border: 1.5px solid var(--gold-dim);
       box-shadow: var(--shadow-lux);
     }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border-radius: 22px;
-      border: 1px solid rgba(226, 190, 120, 0.18);
-      pointer-events: none;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 7px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      color: var(--gold-bright);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-      background: rgba(226, 190, 120, 0.1);
-    }
-
-    h1 {
-      font-family: 'Aref Ruqaa', serif;
-      font-size: clamp(2.3rem, 6.5vw, 4.1rem);
-      color: var(--gold-bright);
-      text-shadow: 0 6px 28px rgba(226, 190, 120, 0.25);
-      margin-bottom: 16px;
-    }
-
-    .hero p {
-      max-width: 610px;
-      color: var(--muted);
-      font-size: 1.1rem;
-      margin-bottom: 30px;
-    }
+    .hero::before { content: ""; position: absolute; inset: 12px; border-radius: 22px; border: 1px solid rgba(226, 190, 120, 0.18); pointer-events: none; }
+    .tag { display: inline-block; padding: 7px 18px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold-bright); font-size: 0.92rem; margin-bottom: 18px; background: rgba(226, 190, 120, 0.1); }
+    h1 { font-family: 'Aref Ruqaa', serif; font-size: clamp(2.3rem, 6.5vw, 4.1rem); color: var(--gold-bright); text-shadow: 0 6px 28px rgba(226, 190, 120, 0.25); margin-bottom: 16px; }
+    .hero p { max-width: 610px; color: var(--muted); font-size: 1.1rem; margin-bottom: 30px; }
 
     .btn {
       display: inline-flex;
@@ -220,267 +138,50 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(226, 190, 120, 0.42);
-    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(226, 190, 120, 0.42); }
 
-    section {
-      position: relative;
-      margin-top: 52px;
-      background: var(--surface);
-      border: 1px solid var(--gold-dim);
-      border-radius: 26px;
-      padding: 38px 26px;
-      box-shadow: var(--shadow-lux);
-    }
+    section { position: relative; margin-top: 52px; background: var(--surface); border: 1px solid var(--gold-dim); border-radius: 26px; padding: 38px 26px; box-shadow: var(--shadow-lux); }
+    .section-head { text-align: center; margin-bottom: 30px; }
+    .section-head h2 { font-family: 'Aref Ruqaa', serif; font-size: clamp(1.85rem, 4.5vw, 2.5rem); color: var(--gold-bright); margin-bottom: 6px; }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
 
-    .section-head {
-      text-align: center;
-      margin-bottom: 30px;
-    }
+    .counter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .time-box { text-align: center; padding: 22px 12px; border-radius: 18px; background: linear-gradient(180deg, rgba(72, 20, 32, 0.72), rgba(29, 8, 13, 0.92)); border: 1px solid var(--gold-dim); }
+    .time-box .num { font-size: clamp(1.85rem, 4vw, 2.7rem); font-weight: 700; color: var(--gold-bright); display: block; }
+    .time-box .label { color: var(--muted); font-size: 0.95rem; }
 
-    .section-head h2 {
-      font-family: 'Aref Ruqaa', serif;
-      font-size: clamp(1.85rem, 4.5vw, 2.5rem);
-      color: var(--gold-bright);
-      margin-bottom: 6px;
-    }
+    .timeline { position: relative; padding-right: 26px; border-right: 2px solid var(--gold); }
+    .milestone { position: relative; margin-bottom: 22px; padding: 20px 22px; background: var(--surface-soft); border-radius: 18px; border: 1px solid var(--gold-dim); }
+    .milestone::before { content: ""; position: absolute; right: -33px; top: 26px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold-bright); box-shadow: 0 0 0 4px rgba(226, 190, 120, 0.22); }
+    .milestone h3 { font-family: 'Amiri', serif; font-size: 1.55rem; color: var(--gold-bright); margin-bottom: 6px; }
+    .milestone p { color: var(--muted); font-size: 1.02rem; }
 
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    /* Counter */
-    .counter-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .time-box {
-      text-align: center;
-      padding: 22px 12px;
-      border-radius: 18px;
-      background: linear-gradient(180deg, rgba(72, 20, 32, 0.72), rgba(29, 8, 13, 0.92));
-      border: 1px solid var(--gold-dim);
-    }
-
-    .time-box .num {
-      font-size: clamp(1.85rem, 4vw, 2.7rem);
-      font-weight: 700;
-      color: var(--gold-bright);
-      display: block;
-    }
-
-    .time-box .label {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Timeline */
-    .timeline {
-      position: relative;
-      padding-right: 26px;
-      border-right: 2px solid var(--gold);
-    }
-
-    .milestone {
-      position: relative;
-      margin-bottom: 22px;
-      padding: 20px 22px;
-      background: var(--surface-soft);
-      border-radius: 18px;
-      border: 1px solid var(--gold-dim);
-    }
-
-    .milestone::before {
-      content: "";
-      position: absolute;
-      right: -33px;
-      top: 26px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--gold-bright);
-      box-shadow: 0 0 0 4px rgba(226, 190, 120, 0.22);
-    }
-
-    .milestone h3 {
-      font-family: 'Amiri', serif;
-      font-size: 1.55rem;
-      color: var(--gold-bright);
-      margin-bottom: 6px;
-    }
-
-    .milestone p {
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-
-    /* Letter */
     .envelope-wrap { text-align: center; }
-
-    .envelope-btn {
-      background: linear-gradient(135deg, rgba(96, 26, 42, 0.95), rgba(49, 13, 21, 0.98));
-      color: var(--gold-bright);
-      border: 1.5px solid var(--gold);
-      padding: 16px 34px;
-      border-radius: 18px;
-      font-size: 1.12rem;
-      font-family: 'Amiri', serif;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .envelope-btn:hover {
-      transform: scale(1.02);
-      box-shadow: 0 14px 30px rgba(226, 190, 120, 0.2);
-    }
-
-    .letter-paper {
-      display: none;
-      margin-top: 24px;
-      padding: 32px 26px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(54, 15, 25, 0.92), rgba(27, 8, 12, 0.96));
-      border: 1px dashed var(--gold);
-      text-align: right;
-      font-family: 'Amiri', serif;
-      font-size: 1.32rem;
-      line-height: 2.15;
-      color: var(--ink);
-      animation: fadeIn 0.45s ease;
-    }
-
+    .envelope-btn { background: linear-gradient(135deg, rgba(96, 26, 42, 0.95), rgba(49, 13, 21, 0.98)); color: var(--gold-bright); border: 1.5px solid var(--gold); padding: 16px 34px; border-radius: 18px; font-size: 1.12rem; font-family: 'Amiri', serif; cursor: pointer; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .envelope-btn:hover { transform: scale(1.02); box-shadow: 0 14px 30px rgba(226, 190, 120, 0.2); }
+    .letter-paper { display: none; margin-top: 24px; padding: 32px 26px; border-radius: 20px; background: linear-gradient(180deg, rgba(54, 15, 25, 0.92), rgba(27, 8, 12, 0.96)); border: 1px dashed var(--gold); text-align: right; font-family: 'Amiri', serif; font-size: 1.32rem; line-height: 2.15; color: var(--ink); animation: fadeIn 0.45s ease; }
     .letter-paper p { margin-bottom: 16px; }
     .letter-paper p:last-child { margin-bottom: 0; }
     .letter-paper.open { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Bucket list */
-    .dreams-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .dream-card {
-      padding: 18px 20px;
-      border-radius: 18px;
-      border: 1px solid var(--gold-dim);
-      background: var(--surface-soft);
-      cursor: pointer;
-      transition: 0.22s ease;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 1.03rem;
-      color: var(--ink);
-    }
-
+    .dreams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .dream-card { padding: 18px 20px; border-radius: 18px; border: 1px solid var(--gold-dim); background: var(--surface-soft); cursor: pointer; transition: 0.22s ease; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 1.03rem; color: var(--ink); }
     .dream-card:hover { border-color: var(--gold); }
+    .dream-card.done { background: rgba(54, 92, 68, 0.45); border-color: #93c4a3; text-decoration: line-through; color: #d8f0df; }
+    .badge { font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; background: rgba(226, 190, 120, 0.18); color: var(--gold-bright); white-space: nowrap; }
 
-    .dream-card.done {
-      background: rgba(54, 92, 68, 0.45);
-      border-color: #93c4a3;
-      text-decoration: line-through;
-      color: #d8f0df;
-    }
-
-    .badge {
-      font-size: 0.82rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(226, 190, 120, 0.18);
-      color: var(--gold-bright);
-      white-space: nowrap;
-    }
-
-    /* Time Capsule */
-    .capsule-box {
-      text-align: center;
-      padding: 30px 20px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(66, 18, 29, 0.72), rgba(26, 7, 11, 0.92));
-      border: 1px solid var(--gold-dim);
-    }
-
-    .capsule-lock {
-      font-size: 2.3rem;
-      margin-bottom: 8px;
-    }
-
-    .capsule-message {
-      display: none;
-      margin-top: 20px;
-      padding: 24px;
-      border-radius: 18px;
-      background: rgba(25, 7, 11, 0.9);
-      border: 1px dashed var(--gold);
-      font-family: 'Amiri', serif;
-      font-size: 1.3rem;
-      line-height: 2.05;
-      text-align: right;
-    }
-
+    .capsule-box { text-align: center; padding: 30px 20px; border-radius: 20px; background: linear-gradient(180deg, rgba(66, 18, 29, 0.72), rgba(26, 7, 11, 0.92)); border: 1px solid var(--gold-dim); }
+    .capsule-lock { font-size: 2.3rem; margin-bottom: 8px; }
+    .capsule-message { display: none; margin-top: 20px; padding: 24px; border-radius: 18px; background: rgba(25, 7, 11, 0.9); border: 1px dashed var(--gold); font-family: 'Amiri', serif; font-size: 1.3rem; line-height: 2.05; text-align: right; }
     .capsule-message.unlocked { display: block; }
 
-    /* Gallery */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 18px;
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
+    .polaroid { background: linear-gradient(180deg, #3c121b, #23090e); padding: 12px 12px 24px; border-radius: 14px; border: 1px solid var(--gold-dim); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35); text-align: center; }
+    .polaroid img { width: 100%; height: 198px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(226, 190, 120, 0.25); background: #2b0d14; }
+    .polaroid span { display: block; margin-top: 12px; font-family: 'Amiri', serif; font-size: 1.2rem; color: var(--gold-bright); }
 
-    .polaroid {
-      background: linear-gradient(180deg, #3c121b, #23090e);
-      padding: 12px 12px 24px;
-      border-radius: 14px;
-      border: 1px solid var(--gold-dim);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
-      text-align: center;
-    }
-
-    .polaroid img {
-      width: 100%;
-      height: 198px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid rgba(226, 190, 120, 0.25);
-      background: #2b0d14;
-    }
-
-    .polaroid span {
-      display: block;
-      margin-top: 12px;
-      font-family: 'Amiri', serif;
-      font-size: 1.2rem;
-      color: var(--gold-bright);
-    }
-
-    /* Floating music control */
-    .music-fab {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 20;
-      padding: 11px 19px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: rgba(41, 12, 19, 0.95);
-      color: var(--gold-bright);
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-    }
+    .music-fab { position: fixed; bottom: 20px; left: 20px; z-index: 20; padding: 11px 19px; border-radius: 999px; border: 1px solid var(--gold); background: rgba(41, 12, 19, 0.95); color: var(--gold-bright); font-family: inherit; cursor: pointer; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45); }
 
     @media (max-width: 640px) {
       .counter-grid { grid-template-columns: repeat(2, 1fr); }
@@ -489,8 +190,6 @@
   </style>
 </head>
 <body>
-
-  <!-- شاشة الدخول الفخمة -->
   <div class="welcome-overlay" id="welcomeOverlay">
     <div class="welcome-card">
       <div class="ornament">✦ ❖ ✦</div>
@@ -502,27 +201,21 @@
     </div>
   </div>
 
-  <!-- بتلات وغبار ذهبي -->
   <div class="petals" id="petals"></div>
 
-  <!-- مشغل الأغنية (ضع ملف music.mp3 في نفس المجلد) -->
   <button class="music-fab" id="musicBtn" type="button">♪ تشغيل الأغنية</button>
   <audio id="bgMusic" loop preload="auto">
     <source src="music.mp3" type="audio/mpeg" />
   </audio>
 
   <main class="container">
-    <!-- الواجهة الرئيسية -->
     <header class="hero">
       <span class="tag">منذ 7 جوان 2024 • وإلى الأبد</span>
       <h1>إلى شريكة حياتي سيرين</h1>
-      <p>
-        ليس مجرد صفحة، بل مساحة صغيرة جمعت فيها بدايتنا، تفاصيلنا، ووعودي بأن أكون سندك ومستقبلك الذي تطمئن إليه.
-      </p>
+      <p>ليس مجرد صفحة، بل مساحة صغيرة جمعت فيها بدايتنا، تفاصيلنا، ووعودي بأن أكون سندك ومستقبلك الذي تطمئن إليه.</p>
       <a class="btn" href="#counter">ابدأي رحلتنا</a>
     </header>
 
-    <!-- عداد قصتنا -->
     <section id="counter">
       <div class="section-head">
         <h2>عداد قصتنا</h2>
@@ -536,7 +229,6 @@
       </div>
     </section>
 
-    <!-- الخط الزمني -->
     <section id="timeline">
       <div class="section-head">
         <h2>الخط الزمني — قصة عمرنا</h2>
@@ -570,7 +262,6 @@
       </div>
     </section>
 
-    <!-- الظرف التفاعلي -->
     <section id="letter">
       <div class="section-head">
         <h2>رسالة من القلب</h2>
@@ -590,7 +281,6 @@
       </div>
     </section>
 
-    <!-- قسم أحلامنا -->
     <section id="dreams">
       <div class="section-head">
         <h2>أحلامنا (Bucket List)</h2>
@@ -599,7 +289,6 @@
       <div class="dreams-grid" id="dreamsGrid"></div>
     </section>
 
-    <!-- الكبسولة الزمنية -->
     <section id="capsule">
       <div class="section-head">
         <h2>الكبسولة الزمنية</h2>
@@ -614,37 +303,34 @@
           <div class="time-box"><span class="num" id="cMinutes">0</span><span class="label">دقائق</span></div>
           <div class="time-box"><span class="num" id="cSeconds">0</span><span class="label">ثواني</span></div>
         </div>
-        <!-- عدّل نص رسالة الكبسولة الزمنية هنا -->
         <div class="capsule-message" id="capsuleMessage">
           <p>اكتب هنا رسالة الكبسولة الزمنية التي ستفتح يوم 1 جانفي 2027.</p>
         </div>
       </div>
     </section>
 
-    <!-- معرض الصور -->
     <section id="gallery">
       <div class="section-head">
         <h2>معرض صورنا</h2>
-        <p>استبدل الروابط أدناه بصوركما الحقيقية</p>
+        <p>ارفع الصور بأسماء photo1.jpg و photo2.jpg و photo3.jpg في نفس المجلد</p>
       </div>
       <div class="gallery-grid">
         <figure class="polaroid">
-          <img src="https://placehold.co/600x400/3b111a/f6dfad?text=Photo+1" alt="ذكرى 1" />
+          <img src="photo1.jpg" alt="ذكرى 1" />
           <span>أول ذكرى تبقى</span>
         </figure>
         <figure class="polaroid">
-          <img src="https://placehold.co/600x400/481520/f6dfad?text=Photo+2" alt="ذكرى 2" />
+          <img src="photo2.jpg" alt="ذكرى 2" />
           <span>لحظة لا تُنسى</span>
         </figure>
         <figure class="polaroid">
-          <img src="https://placehold.co/600x400/2c0c13/f6dfad?text=Photo+3" alt="ذكرى 3" />
+          <img src="photo3.jpg" alt="ذكرى 3" />
           <span>إلى مستقبلنا</span>
         </figure>
       </div>
     </section>
   </main>
   <script>
-    // 1. شاشة الدخول + تشغيل الأغنية مباشرة
     const welcomeOverlay = document.getElementById("welcomeOverlay");
     const enterBtn = document.getElementById("enterBtn");
     const audioEl = document.getElementById("bgMusic");
@@ -671,10 +357,8 @@
       welcomeOverlay.classList.add("hidden");
       toggleMusic(true);
     });
-
     musicBtn.addEventListener("click", () => toggleMusic(false));
 
-    // 2. عداد 7 جوان 2024
     const startDate = new Date("2024-06-07T00:00:00").getTime();
     function updateCounter() {
       const diff = Math.max(0, Date.now() - startDate);
@@ -686,7 +370,6 @@
     updateCounter();
     setInterval(updateCounter, 1000);
 
-    // 3. الكبسولة الزمنية (1 جانفي 2027)
     const unlockDate = new Date("2027-01-01T00:00:00").getTime();
     function updateCapsule() {
       const diff = unlockDate - Date.now();
@@ -702,7 +385,6 @@
         msg.classList.add("unlocked");
         return;
       }
-
       status.textContent = "الوقت المتبقي لفتح الكبسولة:";
       document.getElementById("cDays").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
       document.getElementById("cHours").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
@@ -712,7 +394,6 @@
     updateCapsule();
     setInterval(updateCapsule, 1000);
 
-    // 4. بتلات وغبار ذهبي
     const petalsWrap = document.getElementById("petals");
     for (let i = 0; i < 20; i++) {
       const p = document.createElement("div");
@@ -723,7 +404,6 @@
       petalsWrap.appendChild(p);
     }
 
-    // 5. فتح الظرف التفاعلي
     const openLetterBtn = document.getElementById("openLetterBtn");
     const letterPaper = document.getElementById("letterPaper");
     openLetterBtn.addEventListener("click", () => {
@@ -731,7 +411,6 @@
       openLetterBtn.textContent = letterPaper.classList.contains("open") ? "✉ إغلاق الرسالة" : "✉ افتحي الرسالة";
     });
 
-    // 6. قائمة الأحلام
     const dreams = [
       "نكونوا أسرة كيف كيف",
       "يكون عندنا أطفال شابين",
