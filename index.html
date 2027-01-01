@@ -174,7 +174,9 @@
     .capsule-box { text-align: center; padding: 30px 20px; border-radius: 20px; background: linear-gradient(180deg, rgba(66, 18, 29, 0.72), rgba(26, 7, 11, 0.92)); border: 1px solid var(--gold-dim); }
     .capsule-lock { font-size: 2.3rem; margin-bottom: 8px; }
     .capsule-message { display: none; margin-top: 20px; padding: 24px; border-radius: 18px; background: rgba(25, 7, 11, 0.9); border: 1px dashed var(--gold); font-family: 'Amiri', serif; font-size: 1.3rem; line-height: 2.05; text-align: right; }
-    .capsule-message.unlocked { display: block; }
+    .capsule-message.unlocked { display: block; animation: fadeIn 0.45s ease; }
+    .capsule-message p { margin-bottom: 14px; }
+    .capsule-message p:last-child { margin-bottom: 0; }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
     .polaroid { background: linear-gradient(180deg, #3c121b, #23090e); padding: 12px 12px 24px; border-radius: 14px; border: 1px solid var(--gold-dim); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35); text-align: center; }
@@ -304,7 +306,9 @@
           <div class="time-box"><span class="num" id="cSeconds">0</span><span class="label">ثواني</span></div>
         </div>
         <div class="capsule-message" id="capsuleMessage">
-          <p>اكتب هنا رسالة الكبسولة الزمنية التي ستفتح يوم 1 جانفي 2027.</p>
+          <p>كل عام وأنتِ بألف خير يا سيرين 🩷</p>
+          <p>ها نحن بدأنا سنة 2027 مع بعض، وأول شيء نحب نقولهولك في بداية هاد العام الجديد أنني مازلت فخور وممتن لوجودك في حياتي كيما أول يوم.</p>
+          <p>إن شاء الله تكون سنة خير وطمأنينة علينا، نقربوا فيها أكثر من أحلامنا ومن الخطوة الرسمية اللي تجمعنا بالحلال، وتبقاي ديما سندي وأجمل ما في أيامي.</p>
         </div>
       </div>
     </section>
@@ -331,6 +335,16 @@
     </section>
   </main>
   <script>
+    const petalsContainer = document.getElementById("petals");
+    for (let i = 0; i < 18; i++) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+      petal.style.left = Math.random() * 100 + "%";
+      petal.style.animationDuration = (8 + Math.random() * 7) + "s";
+      petal.style.animationDelay = (-Math.random() * 10) + "s";
+      petalsContainer.appendChild(petal);
+    }
+
     const welcomeOverlay = document.getElementById("welcomeOverlay");
     const enterBtn = document.getElementById("enterBtn");
     const audioEl = document.getElementById("bgMusic");
@@ -358,6 +372,45 @@
       toggleMusic(true);
     });
     musicBtn.addEventListener("click", () => toggleMusic(false));
+
+    const openLetterBtn = document.getElementById("openLetterBtn");
+    const letterPaper = document.getElementById("letterPaper");
+    openLetterBtn.addEventListener("click", () => {
+      const isOpen = letterPaper.classList.toggle("open");
+      openLetterBtn.textContent = isOpen ? "✉ أغلقي الرسالة" : "✉ افتحي الرسالة";
+    });
+
+    const dreams = [
+      "الخطوة الرسمية بالحلال",
+      "سفر أول معاً",
+      "بيت هادئ يجمعنا",
+      "عشاء على البحر في الغروب",
+      "تصوير ذكريات كل سنة"
+    ];
+    const STORAGE_KEY = "sirine_dreams_v1";
+    const dreamsGrid = document.getElementById("dreamsGrid");
+    let doneDreams = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    function renderDreams() {
+      dreamsGrid.innerHTML = "";
+      dreams.forEach((dream, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "dream-card" + (doneDreams.includes(idx) ? " done" : "");
+        card.innerHTML = `<span>${dream}</span><span class="badge">${doneDreams.includes(idx) ? "تم" : "قيد الانتظار"}</span>`;
+        card.addEventListener("click", () => {
+          if (doneDreams.includes(idx)) {
+            doneDreams = doneDreams.filter((i) => i !== idx);
+          } else {
+            doneDreams.push(idx);
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(doneDreams));
+          renderDreams();
+        });
+        dreamsGrid.appendChild(card);
+      });
+    }
+    renderDreams();
 
     const startDate = new Date("2024-06-07T00:00:00").getTime();
     function updateCounter() {
@@ -393,48 +446,6 @@
     }
     updateCapsule();
     setInterval(updateCapsule, 1000);
-
-    const petalsWrap = document.getElementById("petals");
-    for (let i = 0; i < 20; i++) {
-      const p = document.createElement("div");
-      p.className = "petal";
-      p.style.left = Math.random() * 100 + "%";
-      p.style.animationDuration = (8 + Math.random() * 8) + "s";
-      p.style.animationDelay = (Math.random() * 8) + "s";
-      petalsWrap.appendChild(p);
-    }
-
-    const openLetterBtn = document.getElementById("openLetterBtn");
-    const letterPaper = document.getElementById("letterPaper");
-    openLetterBtn.addEventListener("click", () => {
-      letterPaper.classList.toggle("open");
-      openLetterBtn.textContent = letterPaper.classList.contains("open") ? "✉ إغلاق الرسالة" : "✉ افتحي الرسالة";
-    });
-
-    const dreams = [
-      "نكونوا أسرة كيف كيف",
-      "يكون عندنا أطفال شابين",
-      "نسافروا لبزاف أماكن حول العالم",
-      "نحققوا أمنيات تاع الأميرة تاعي"
-    ];
-    const STORAGE_KEY = "sirine_life_dreams_v3";
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    const dreamsGrid = document.getElementById("dreamsGrid");
-
-    dreams.forEach((text, idx) => {
-      const card = document.createElement("div");
-      card.className = "dream-card" + (saved.includes(idx) ? " done" : "");
-      card.innerHTML = `<span>${text}</span><span class="badge">${saved.includes(idx) ? "تم ✓" : "قريباً"}</span>`;
-      card.addEventListener("click", () => {
-        const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        const exists = current.includes(idx);
-        const updated = exists ? current.filter(x => x !== idx) : [...current, idx];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-        card.classList.toggle("done");
-        card.querySelector(".badge").textContent = exists ? "قريباً" : "تم ✓";
-      });
-      dreamsGrid.appendChild(card);
-    });
   </script>
 </body>
 </html>
